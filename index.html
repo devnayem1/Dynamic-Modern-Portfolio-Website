@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Alex Morgan - Full-Stack Developer & UI/UX Designer. Crafting digital experiences that are beautiful, functional, and fast."/>
+<meta name="keywords" content="Full Stack Developer, UI/UX Designer, React, Node.js, Portfolio"/>
+<title>Alex Morgan — Full-Stack Developer & UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--bg4:#22222e;
+  --fg:#f0f0f8;--fg2:#a8a8c0;--fg3:#666680;
+  --acc:#7c6af7;--acc2:#a594ff;--acc3:#2d2547;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --card:#141420;--card2:#1e1e2e;
+  --green:#2ecc71;--red:#e74c3c;
+  --radius:12px;--radius2:20px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--acc3);border-radius:99px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(10,10,15,0.85);border-bottom:1px solid var(--border);transition:all 0.3s}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,#fff 0%,var(--acc2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--fg2);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;letter-spacing:0.02em}
+.nav-links a:hover{color:var(--fg)}
+.nav-cta{background:var(--acc);color:#fff!important;padding:0.5rem 1.25rem;border-radius:99px;font-size:0.85rem!important;border:none;cursor:pointer;font-family:inherit;font-weight:500}
+.nav-cta:hover{background:var(--acc2)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--fg2);border-radius:99px;transition:all 0.3s}
+.mobile-menu{background:var(--bg2);border-top:1px solid var(--border);padding:1rem 2rem;display:none;flex-direction:column;gap:0.75rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--fg2);text-decoration:none;font-size:1rem}
+.mobile-admin-btn{background:var(--acc);color:#fff;border:none;padding:0.6rem 1rem;border-radius:99px;font-size:0.9rem;cursor:pointer;width:fit-content;font-family:inherit}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30%;right:-20%;width:700px;height:700px;background:radial-gradient(circle,rgba(124,106,247,0.15) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-20%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(124,106,247,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--acc3);border:1px solid rgba(124,106,247,0.3);color:var(--acc2);font-size:0.8rem;font-weight:600;padding:0.4rem 1rem;border-radius:99px;margin-bottom:1.5rem;letter-spacing:0.05em;text-transform:uppercase}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem}
+.hero h1 span{background:linear-gradient(135deg,var(--acc) 0%,var(--acc2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:1.1rem;color:var(--fg2);max-width:480px;margin-bottom:2.5rem;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--acc);color:#fff;padding:0.85rem 2rem;border-radius:99px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:all 0.3s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;font-family:inherit}
+.btn-primary:hover{background:var(--acc2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,106,247,0.3)}
+.btn-outline{background:transparent;color:var(--fg);padding:0.85rem 2rem;border-radius:99px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:all 0.3s;border:1px solid var(--border2);cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;font-family:inherit}
+.btn-outline:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem}
+.stat-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;transition:border-color 0.3s}
+.stat-item:hover{border-color:rgba(124,106,247,0.3)}
+.stat-value{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,var(--acc) 0%,var(--acc2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:0.8rem;color:var(--fg3);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.3rem}
+.hero-img-wrap{position:relative}
+.hero-img-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;aspect-ratio:4/5;position:relative}
+.hero-img-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(20%)}
+.hero-img-overlay{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;background:rgba(10,10,15,0.85);backdrop-filter:blur(10px);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem}
+.avatar-stack{display:flex}
+.avatar-mini{width:32px;height:32px;border-radius:50%;background:var(--acc3);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;color:var(--acc2);margin-left:-8px}
+.avatar-mini:first-child{margin-left:0}
+.available-text{font-size:0.8rem;color:var(--fg2)}
+.available-text strong{color:var(--green);font-weight:600}
+.floating-badge{position:absolute;background:var(--card);border:1px solid rgba(124,106,247,0.3);border-radius:var(--radius);padding:0.75rem 1rem;display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;font-weight:600;backdrop-filter:blur(10px)}
+.floating-badge.top-right{top:-1rem;right:-1.5rem}
+.floating-badge.bottom-left{bottom:8rem;left:-2rem}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{display:inline-block;background:var(--acc3);color:var(--acc2);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:0.4rem 1rem;border-radius:99px;margin-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:1.5rem;line-height:1.15}
+.section-desc{color:var(--fg2);max-width:580px;font-size:1.05rem;line-height:1.8;margin-bottom:3rem}
+.section-header-flex{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;aspect-ratio:3/4;position:relative}
+.about-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(10%)}
+.about-exp-badge{position:absolute;bottom:2rem;right:-2rem;background:var(--acc);color:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center}
+.about-exp-badge .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;display:block}
+.about-highlights{margin:2rem 0}
+.highlight-item{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;font-size:0.95rem;color:var(--fg2)}
+.highlight-icon{color:var(--acc);font-size:1.2rem;flex-shrink:0;margin-top:0.1rem}
+
+/* SKILLS */
+.skills-bg{background:var(--bg2)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;transition:border-color 0.3s,transform 0.3s}
+.skill-card:hover{border-color:rgba(124,106,247,0.3);transform:translateY(-2px)}
+.skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem}
+.skill-name{font-weight:600;font-size:0.95rem}
+.skill-cat{font-size:0.7rem;background:var(--acc3);color:var(--acc2);padding:0.2rem 0.6rem;border-radius:99px}
+.skill-level{font-size:0.85rem;color:var(--acc2);font-weight:700}
+.skill-bar{height:4px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width 1s ease}
+.skill-filters{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{background:transparent;border:1px solid var(--border2);color:var(--fg2);padding:0.4rem 1rem;border-radius:99px;font-size:0.85rem;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.filter-btn.active,.filter-btn:hover{background:var(--acc3);border-color:rgba(124,106,247,0.4);color:var(--acc2)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:2rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;transition:all 0.3s;cursor:pointer}
+.project-card:hover{border-color:rgba(124,106,247,0.3);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.project-img{width:100%;height:220px;object-fit:cover;display:block;transition:transform 0.5s}
+.project-card:hover .project-img{transform:scale(1.05)}
+.project-img-wrap{overflow:hidden;position:relative}
+.project-category-badge{position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);color:var(--acc2);font-size:0.75rem;font-weight:700;padding:0.3rem 0.8rem;border-radius:99px;border:1px solid rgba(124,106,247,0.3)}
+.project-body{padding:1.5rem}
+.project-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:0.5rem;transition:color 0.2s}
+.project-card:hover .project-title{color:var(--acc2)}
+.project-desc{color:var(--fg2);font-size:0.875rem;line-height:1.7;margin-bottom:1.25rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.project-tech{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tech-tag{font-size:0.72rem;background:var(--bg3);color:var(--fg2);padding:0.25rem 0.65rem;border-radius:99px;border:1px solid var(--border)}
+.project-footer{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid var(--border)}
+.project-date{font-size:0.8rem;color:var(--fg3)}
+.project-links{display:flex;gap:0.5rem}
+.icon-btn{width:32px;height:32px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--fg2);font-size:0.8rem;text-decoration:none;transition:all 0.2s;cursor:pointer}
+.icon-btn:hover{background:var(--acc3);border-color:rgba(124,106,247,0.4);color:var(--acc2)}
+
+/* SERVICES */
+.services-bg{background:var(--bg2)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:2rem;transition:all 0.3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{border-color:rgba(124,106,247,0.2);transform:translateY(-4px)}
+.service-icon{font-size:2.5rem;margin-bottom:1.25rem;display:block}
+.service-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.75rem}
+.service-desc{color:var(--fg2);font-size:0.9rem;line-height:1.7}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2rem}
+.testimonial-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:2rem;transition:all 0.3s}
+.testimonial-card:hover{border-color:rgba(124,106,247,0.3);transform:translateY(-3px)}
+.quote-mark{font-family:'Playfair Display',serif;font-size:4rem;color:var(--acc3);line-height:1;margin-bottom:0.5rem}
+.testimonial-text{color:var(--fg2);font-size:0.95rem;line-height:1.8;margin-bottom:1.5rem}
+.testimonial-author{display:flex;align-items:center;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:var(--acc3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:var(--acc2);flex-shrink:0}
+.author-name{font-weight:600;font-size:0.95rem}
+.author-role{font-size:0.8rem;color:var(--fg3)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
+.contact-info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:2.5rem;margin-bottom:1.5rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contact-item-icon{width:44px;height:44px;border-radius:var(--radius);background:var(--acc3);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.contact-item-label{font-size:0.75rem;color:var(--fg3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.25rem}
+.contact-item-value{font-weight:500;color:var(--fg)}
+.social-links{display:flex;gap:0.75rem;flex-wrap:wrap}
+.social-btn{display:flex;align-items:center;gap:0.5rem;background:var(--card);border:1px solid var(--border2);color:var(--fg2);padding:0.5rem 1rem;border-radius:99px;font-size:0.85rem;text-decoration:none;transition:all 0.2s}
+.social-btn:hover{border-color:rgba(124,106,247,0.4);color:var(--acc2);background:var(--acc3)}
+.contact-form-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:2.5rem}
+.form-group{margin-bottom:1.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+label{display:block;font-size:0.85rem;font-weight:600;color:var(--fg2);margin-bottom:0.5rem;letter-spacing:0.02em}
+input,textarea,select{width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--fg);padding:0.85rem 1.1rem;border-radius:var(--radius);font-size:0.95rem;font-family:inherit;transition:border-color 0.2s,box-shadow 0.2s;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,106,247,0.15)}
+textarea{min-height:130px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--fg3)}
+select option{background:var(--bg3);color:var(--fg)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,#fff 0%,var(--acc2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.footer-links a{color:var(--fg3);text-decoration:none;font-size:0.85rem;transition:color 0.2s;cursor:pointer}
+.footer-links a:hover{color:var(--fg)}
+.footer-copy{color:var(--fg3);font-size:0.82rem;text-align:center;width:100%;padding-top:2rem;border-top:1px solid var(--border);margin-top:1rem}
+
+/* PROJECT DETAIL PAGE */
+.project-detail{padding:8rem 2rem 4rem}
+.detail-inner{max-width:1000px;margin:0 auto}
+.back-btn{display:inline-flex;align-items:center;gap:0.5rem;color:var(--fg2);background:var(--card);border:1px solid var(--border);padding:0.6rem 1.25rem;border-radius:99px;font-size:0.9rem;margin-bottom:2.5rem;transition:all 0.2s;cursor:pointer;font-family:inherit}
+.back-btn:hover{border-color:rgba(124,106,247,0.4);color:var(--acc2)}
+.detail-hero-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius2);border:1px solid var(--border);margin-bottom:3rem}
+.detail-meta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.meta-chip{background:var(--acc3);color:var(--acc2);font-size:0.78rem;font-weight:600;padding:0.35rem 0.85rem;border-radius:99px;border:1px solid rgba(124,106,247,0.2)}
+.detail-title{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;margin-bottom:1rem}
+.detail-desc{color:var(--fg2);font-size:1.05rem;line-height:1.8;margin-bottom:2.5rem}
+.detail-section-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:1rem}
+.feature-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:2rem}
+.feature-item{display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;color:var(--fg2)}
+.feature-dot{width:6px;height:6px;background:var(--acc);border-radius:50%;flex-shrink:0}
+.detail-tech{display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:3rem}
+.detail-tech-tag{background:var(--card);border:1px solid var(--border2);color:var(--fg);padding:0.5rem 1.1rem;border-radius:99px;font-size:0.88rem;font-weight:500}
+.detail-links{display:flex;gap:1rem;flex-wrap:wrap}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:1.5rem}
+
+/* ADMIN */
+.admin-overlay{position:fixed;inset:0;z-index:1000;display:flex}
+.admin-sidebar{width:260px;background:#0d0d14;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.admin-sidebar-header{padding:1.5rem;border-bottom:1px solid var(--border)}
+.admin-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--fg);margin-bottom:0.25rem}
+.admin-logo-sub{font-size:0.75rem;color:var(--fg3)}
+.admin-nav{padding:1rem 0;flex:1;overflow-y:auto}
+.admin-nav-section{padding:0.5rem 1.25rem;font-size:0.7rem;color:var(--fg3);text-transform:uppercase;letter-spacing:0.12em;margin-top:0.75rem}
+.admin-nav-item{display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.25rem;color:var(--fg2);font-size:0.875rem;cursor:pointer;transition:all 0.2s;border-left:2px solid transparent}
+.admin-nav-item:hover{background:var(--bg3);color:var(--fg)}
+.admin-nav-item.active{background:var(--acc3);color:var(--acc2);border-left-color:var(--acc)}
+.admin-main{flex:1;overflow-y:auto;background:var(--bg)}
+.admin-topbar{padding:1rem 2rem;border-bottom:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:space-between}
+.admin-page-title{font-weight:700;font-size:1.1rem}
+.admin-content{padding:2rem}
+.admin-card{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem}
+.admin-card-title{font-weight:700;font-size:1rem;margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}
+.stats-grid-admin{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.stat-card-admin{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center}
+.stat-card-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-card-label{font-size:0.78rem;color:var(--fg3);margin-top:0.25rem}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th,.data-table td{padding:0.85rem 1rem;text-align:left;border-bottom:1px solid var(--border)}
+.data-table th{font-size:0.78rem;color:var(--fg3);text-transform:uppercase;letter-spacing:0.08em;font-weight:600}
+.data-table td{font-size:0.875rem;color:var(--fg2)}
+.data-table tr:hover td{background:rgba(255,255,255,0.02);color:var(--fg)}
+.table-img{width:50px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--border)}
+.table-actions{display:flex;gap:0.5rem}
+.action-btn{padding:0.35rem 0.85rem;border-radius:99px;font-size:0.78rem;font-weight:600;cursor:pointer;border:1px solid;transition:all 0.2s;font-family:inherit}
+.action-btn.edit{background:var(--acc3);border-color:rgba(124,106,247,0.3);color:var(--acc2)}
+.action-btn.edit:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.action-btn.delete{background:rgba(231,76,60,0.1);border-color:rgba(231,76,60,0.3);color:var(--red)}
+.action-btn.delete:hover{background:var(--red);border-color:var(--red);color:#fff}
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;padding:2rem;backdrop-filter:blur(4px)}
+.modal{background:var(--card2);border:1px solid var(--border2);border-radius:var(--radius2);padding:2rem;width:100%;max-width:680px;max-height:90vh;overflow-y:auto}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.modal-footer{display:flex;justify-content:flex-end;gap:1rem;padding-top:1.5rem;border-top:1px solid var(--border);margin-top:1.5rem}
+.btn-cancel{background:transparent;color:var(--fg2);border:1px solid var(--border2);padding:0.65rem 1.5rem;border-radius:99px;font-size:0.9rem;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.btn-cancel:hover{border-color:var(--fg3);color:var(--fg)}
+.btn-save{background:var(--acc);color:#fff;border:none;padding:0.65rem 1.75rem;border-radius:99px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.btn-save:hover{background:var(--acc2)}
+.login-screen{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:2rem}
+.login-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius2);padding:3rem;width:100%;max-width:420px;text-align:center}
+.login-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,#fff 0%,var(--acc2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.5rem}
+.login-sub{color:var(--fg3);font-size:0.9rem;margin-bottom:2rem}
+.msg-badge{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;border-radius:99px;font-size:0.7rem;font-weight:700;min-width:18px;height:18px;padding:0 5px;margin-left:6px}
+.form-hint{font-size:0.78rem;color:var(--fg3);margin-top:0.4rem}
+.success-msg{background:rgba(46,204,113,0.1);border:1px solid rgba(46,204,113,0.3);color:var(--green);padding:1rem;border-radius:var(--radius);margin-bottom:1rem;font-size:0.9rem;text-align:left}
+.error-msg{background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);color:var(--red);padding:1rem;border-radius:var(--radius);margin-bottom:1rem;font-size:0.9rem}
+.badge-active{background:rgba(46,204,113,0.1);color:var(--green);font-size:0.75rem;font-weight:600;padding:0.2rem 0.65rem;border-radius:99px;border:1px solid rgba(46,204,113,0.25)}
+.inbox-item{border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:0.75rem;transition:border-color 0.2s;cursor:pointer}
+.inbox-item:hover{border-color:rgba(124,106,247,0.3)}
+.inbox-item.unread{border-left:3px solid var(--acc)}
+.inbox-meta{display:flex;justify-content:space-between;margin-bottom:0.35rem}
+.inbox-from{font-weight:600;font-size:0.9rem}
+.inbox-time{font-size:0.78rem;color:var(--fg3)}
+.inbox-subject{font-size:0.85rem;color:var(--fg2);margin-bottom:0.25rem}
+.inbox-preview{font-size:0.8rem;color:var(--fg3);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.skills-admin-list{display:flex;flex-direction:column;gap:0.75rem}
+.skill-admin-item{display:flex;align-items:center;gap:1rem;background:var(--bg3);border-radius:var(--radius);padding:0.75rem 1rem}
+.skill-admin-name{flex:1;font-size:0.9rem;font-weight:500}
+.skill-admin-cat{font-size:0.75rem;color:var(--fg3);width:80px}
+.skill-admin-level{font-size:0.85rem;color:var(--acc2);font-weight:700;width:40px;text-align:right}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--acc);color:#fff;padding:0.85rem 1.5rem;border-radius:var(--radius);font-size:0.9rem;font-weight:600;z-index:9999;animation:slideIn 0.3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.hidden{display:none!important}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-img-wrap{display:none}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .about-img{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .stats-grid-admin{grid-template-columns:repeat(2,1fr)}
+  .admin-sidebar{width:220px}
+  .form-row{grid-template-columns:1fr}
+  .feature-list{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .projects-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .admin-overlay{flex-direction:column}
+  .admin-sidebar{width:100%;height:auto;flex-direction:row;overflow-x:auto}
+  .admin-sidebar-header{padding:1rem;min-width:160px}
+  .admin-nav{display:flex;flex-direction:row;padding:0.5rem;gap:0.25rem;min-width:max-content}
+  .admin-nav-section{display:none}
+  .admin-nav-item{padding:0.5rem 0.75rem;font-size:0.78rem;border-left:none;border-bottom:2px solid transparent}
+  .admin-nav-item.active{border-bottom-color:var(--acc);border-left-color:transparent}
+  .stats-grid-admin{grid-template-columns:1fr 1fr}
+  .detail-title{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PUBLIC PORTFOLIO PAGES
+═══════════════════════════════════════════════════════════ -->
+
+<!-- HOME PAGE -->
+<div id="page-home">
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <div class="logo" onclick="scrollToTop()">Alex<span style="color:var(--acc)">.</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="nav-cta" onclick="openAdmin()">Admin →</button></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#about" onclick="closeMobile()">About</a>
+      <a href="#skills" onclick="closeMobile()">Skills</a>
+      <a href="#projects" onclick="closeMobile()">Projects</a>
+      <a href="#services" onclick="closeMobile()">Services</a>
+      <a href="#contact" onclick="closeMobile()">Contact</a>
+      <button class="mobile-admin-btn" onclick="closeMobile();openAdmin()">Admin Panel →</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Available for Work</div>
+        <h1>Hi, I'm <span id="hero-name">Alex Morgan</span><br/><span id="hero-title" style="font-size:clamp(1.6rem,3vw,2.5rem);color:var(--fg2);font-weight:400;font-family:'DM Sans',sans-serif;">Full-Stack Developer & UI/UX Designer</span></h1>
+        <p class="hero-desc" id="hero-tagline">I craft digital experiences that are beautiful, functional, and fast.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary" id="hero-cta1">View My Work →</a>
+          <a href="#contact" class="btn-outline" id="hero-cta2">Contact Me</a>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+      <div class="hero-img-wrap">
+        <div style="position:relative">
+          <!-- <div class="floating-badge top-right">⭐ Top Rated</div> -->
+          <div class="hero-img-card">
+            <img src="https://i.ibb.co.com/TqxWtzgd/606839554-122104276677182468-6782108623827948718-n-removebg-preview.png" alt="Profile Photo"/>
+            <div class="hero-img-overlay">
+              <div class="avatar-stack">
+                <div class="avatar-mini">SC</div>
+                <div class="avatar-mini">MW</div>
+                <div class="avatar-mini">PS</div>
+              </div>
+              <div class="available-text">Trusted by <strong>85+ clients</strong> worldwide</div>
+            </div>
+          </div>
+          <div class="floating-badge bottom-left">💼 7+ Years Exp.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img" style="position:relative">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80" alt="Working at desk"/>
+          <div class="about-exp-badge"><span class="num">7+</span><span style="font-size:0.75rem">Years Exp.</span></div>
+        </div>
+        <div>
+          <div class="section-tag">About Me</div>
+          <h2 class="section-title">Passionate about crafting <span style="color:var(--acc2)">digital excellence</span></h2>
+          <p style="color:var(--fg2);line-height:1.9;margin-bottom:2rem" id="about-bio">I'm a passionate full-stack developer and UI/UX designer with over 7 years of experience building digital products. I specialize in creating elegant, high-performance web applications that solve real problems. My approach combines technical excellence with thoughtful design to deliver experiences that users love.</p>
+          <div class="about-highlights" id="about-highlights"></div>
+          <a href="https://drive.google.com/file/d/1OI2lNDwl_6WOwmjaXLtoAiCxsus_lAUH/view" class="btn-primary" id="cv-btn">Download CV →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills-bg">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:1rem"><div class="section-tag">My Skills</div></div>
+      <h2 class="section-title" style="text-align:center">Tools & Technologies</h2>
+      <p class="section-desc" style="text-align:center;margin:0 auto 2.5rem">A snapshot of the technologies and tools I work with to build great products.</p>
+      <div class="skill-filters" style="justify-content:center" id="skill-filters"></div>
+      <div class="skills-grid" id="skills-grid"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-header-flex">
+        <div>
+          <div class="section-tag">Portfolio</div>
+          <h2 class="section-title" style="margin-bottom:0.5rem">Selected Work</h2>
+        </div>
+      </div>
+      <div class="skill-filters" style="margin-bottom:2.5rem" id="project-filters"></div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services-bg">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:1rem"><div class="section-tag">Services</div></div>
+      <h2 class="section-title" style="text-align:center">What I Offer</h2>
+      <p class="section-desc" style="text-align:center;margin:0 auto 3rem">End-to-end digital solutions tailored to your specific goals and vision.</p>
+      <div class="services-grid" id="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:1rem"><div class="section-tag">Testimonials</div></div>
+      <h2 class="section-title" style="text-align:center">Client Reviews</h2>
+      <p class="section-desc" style="text-align:center;margin:0 auto 3rem">Hear what my clients say about working together.</p>
+      <div class="testimonials-grid" id="testimonials-grid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="skills-bg">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div>
+          <div class="section-tag">Contact</div>
+          <h2 class="section-title">Let's Work Together</h2>
+          <p style="color:var(--fg2);line-height:1.8;margin-bottom:2rem">Have a project in mind? I'd love to hear about it. Let's create something exceptional.</p>
+          <div class="contact-info-card">
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div><div class="contact-item-label">Email</div><div class="contact-item-value" id="c-email">hello@alexmorgan.dev</div></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div><div class="contact-item-label">Phone</div><div class="contact-item-value" id="c-phone">+1 (415) 555-0192</div></div>
+            </div>
+            <div class="contact-item" style="margin-bottom:0">
+              <div class="contact-item-icon">📍</div>
+              <div><div class="contact-item-label">Location</div><div class="contact-item-value" id="c-location">San Francisco, CA</div></div>
+            </div>
+          </div>
+          <div class="social-links" id="social-links"></div>
+        </div>
+        <div class="contact-form-wrap">
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:1.5rem">Send a Message</h3>
+          <div id="contact-success" class="success-msg hidden">✓ Message sent! I'll get back to you within 24 hours.</div>
+          <form id="contact-form" onsubmit="submitContact(event)">
+            <div class="form-row">
+              <div class="form-group"><label>Your Name</label><input required id="cf-name" placeholder="Nayem Hossain"/></div>
+              <div class="form-group"><label>Email Address</label><input required type="email" id="cf-email" placeholder="nayem@example.com"/></div>
+            </div>
+            <div class="form-group"><label>Subject</label><input required id="cf-subject" placeholder="Project Inquiry"/></div>
+            <div class="form-group"><label>Message</label><textarea required id="cf-message" placeholder="Tell me about your project..." rows="5"></textarea></div>
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Nayem<span style="color:var(--acc)">.</span></div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a onclick="openAdmin()" style="color:var(--acc2)">Admin</a>
+      </div>
+    </div>
+    <div class="footer-inner">
+      <div class="footer-copy">© <span id="year"></span> Nayem. Crafted with passion — All rights reserved || Designed By Developer Nayem.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROJECT DETAIL PAGE
+═══════════════════════════════════════════════════════════ -->
+<div id="page-detail" class="hidden">
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(10,10,15,0.85);border-bottom:1px solid var(--border)">
+    <div class="nav-inner">
+      <div class="logo" onclick="closeDetail()" style="cursor:pointer">Alex<span style="color:var(--acc)">.</span></div>
+      <button class="back-btn" onclick="closeDetail()" style="margin-bottom:0">← Back to Portfolio</button>
+    </div>
+  </nav>
+  <div class="project-detail">
+    <div class="detail-inner">
+      <button class="back-btn" onclick="closeDetail()">← Back to Portfolio</button>
+      <img class="detail-hero-img" id="detail-img" src="" alt=""/>
+      <div class="detail-meta" id="detail-meta"></div>
+      <h1 class="detail-title" id="detail-title"></h1>
+      <p class="detail-desc" id="detail-desc"></p>
+      <div class="detail-section-title">Key Features</div>
+      <ul class="feature-list">
+        <li class="feature-item"><span class="feature-dot"></span>Responsive design across all devices</li>
+        <li class="feature-item"><span class="feature-dot"></span>Optimized performance & Core Web Vitals</li>
+        <li class="feature-item"><span class="feature-dot"></span>Accessibility (WCAG 2.1 AA)</li>
+        <li class="feature-item"><span class="feature-dot"></span>SEO-friendly architecture</li>
+        <li class="feature-item"><span class="feature-dot"></span>Clean, maintainable codebase</li>
+        <li class="feature-item"><span class="feature-dot"></span>Comprehensive documentation</li>
+      </ul>
+      <div class="detail-section-title">Technologies Used</div>
+      <div class="detail-tech" id="detail-tech"></div>
+      <div class="detail-links" id="detail-links"></div>
+      <div id="related-section" style="margin-top:4rem">
+        <h2 class="section-title" style="font-size:1.8rem;margin-bottom:1.5rem">Related Projects</h2>
+        <div class="related-grid" id="related-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ADMIN LOGIN
+═══════════════════════════════════════════════════════════ -->
+<div id="page-login" class="hidden">
+  <div class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">Admin Panel</div>
+      <p class="login-sub">Sign in to manage your portfolio</p>
+      <div id="login-error" class="error-msg hidden"></div>
+      <div class="form-group" style="text-align:left"><label>Username</label><input id="login-user" placeholder="admin"/></div>
+      <div class="form-group" style="text-align:left"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <p class="form-hint" style="margin-bottom:1.5rem;text-align:center">Demo: admin / portfolio2024</p>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="doLogin()">Sign In →</button>
+      <button class="btn-cancel" style="width:100%;justify-content:center;margin-top:0.75rem" onclick="closeAdmin()">← Back to Portfolio</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ADMIN PANEL
+═══════════════════════════════════════════════════════════ -->
+<div id="page-admin" class="hidden">
+  <div class="admin-overlay">
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <div class="admin-logo">Portfolio CMS</div>
+        <div class="admin-logo-sub">Admin Dashboard</div>
+      </div>
+      <nav class="admin-nav">
+        <div class="admin-nav-section">Overview</div>
+        <div class="admin-nav-item active" onclick="adminPage('dashboard')" id="nav-dashboard">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </div>
+        <div class="admin-nav-section">Content</div>
+        <div class="admin-nav-item" onclick="adminPage('projects')" id="nav-projects">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="9" y="3" width="13" height="2" rx="1"/><rect x="9" y="6" width="8" height="2" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="9" y="12" width="13" height="2" rx="1"/><rect x="9" y="15" width="8" height="2" rx="1"/></svg>
+          Projects
+        </div>
+        <div class="admin-nav-item" onclick="adminPage('skills')" id="nav-skills">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          Skills
+        </div>
+        <div class="admin-nav-item" onclick="adminPage('about')" id="nav-about">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+          About Me
+        </div>
+        <div class="admin-nav-item" onclick="adminPage('services')" id="nav-services">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Services
+        </div>
+        <div class="admin-nav-item" onclick="adminPage('testimonials')" id="nav-testimonials">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Testimonials
+        </div>
+        <div class="admin-nav-section">Settings</div>
+        <div class="admin-nav-item" onclick="adminPage('hero')" id="nav-hero">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Hero Section
+        </div>
+        <div class="admin-nav-item" onclick="adminPage('contact-settings')" id="nav-contact-settings">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact Info
+        </div>
+        <div class="admin-nav-section">Inbox</div>
+        <div class="admin-nav-item" onclick="adminPage('inbox')" id="nav-inbox">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          Messages <span class="msg-badge hidden" id="inbox-badge">0</span>
+        </div>
+        <div class="admin-nav-section">Account</div>
+        <div class="admin-nav-item" onclick="doLogout()">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </div>
+      </nav>
+    </div>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <span class="admin-page-title" id="admin-page-title">Dashboard</span>
+        <span style="font-size:0.82rem;color:var(--fg3)">Welcome back, Admin</span>
+      </div>
+      <div class="admin-content" id="admin-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay hidden" id="project-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Add New Project</div>
+    <div class="form-row">
+      <div class="form-group"><label>Project Title</label><input id="pm-title" placeholder="My Awesome Project"/></div>
+      <div class="form-group"><label>Slug</label><input id="pm-slug" placeholder="my-awesome-project"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Category</label>
+        <select id="pm-category">
+          <option>Web App</option><option>E-Commerce</option><option>Mobile App</option><option>UI/UX</option><option>Landing Page</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Date (YYYY-MM)</label><input id="pm-date" placeholder="2024-01"/></div>
+    </div>
+    <div class="form-group"><label>Description</label><textarea id="pm-desc" placeholder="Describe your project..." rows="4"></textarea></div>
+    <div class="form-group"><label>Technologies (comma separated)</label><input id="pm-tech" placeholder="React, Node.js, PostgreSQL"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Live URL</label><input id="pm-live" placeholder="https://example.com"/></div>
+      <div class="form-group"><label>GitHub URL</label><input id="pm-github" placeholder="https://github.com/..."/></div>
+    </div>
+    <div class="form-group"><label>Featured Image URL</label><input id="pm-image" placeholder="https://images.unsplash.com/..."/></div>
+    <div class="form-group" style="display:flex;align-items:center;gap:0.75rem">
+      <input type="checkbox" id="pm-featured" style="width:auto"/>
+      <label for="pm-featured" style="margin-bottom:0">Mark as Featured Project</label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveProject()">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════════════════
+let DATA = {
+  hero: {
+    name: "Nayem Hossain",
+    title: "Full-Stack Developer & UI/UX Designer",
+    tagline: "I craft digital experiences that are beautiful, functional, and fast.",
+    cta1: "View My Work",
+    cta2: "Contact Me",
+    stats: [
+      { label: "Projects Done", value: "120+" },
+      { label: "Happy Clients", value: "85+" },
+      { label: "Years Experience", value: "7+" },
+      { label: "Awards Won", value: "12" },
+    ],
+  },
+  about: {
+    bio: "I'm a passionate full-stack developer and UI/UX designer with over 7 years of experience building digital products. I specialize in creating elegant, high-performance web applications that solve real problems. My approach combines technical excellence with thoughtful design to deliver experiences that users love.",
+    highlights: [
+      "Led 50+ client projects from concept to launch",
+      "Open-source contributor with 2k+ GitHub stars",
+      "Speaker at ReactConf 2023 & JSConf Asia",
+      "Former Lead Dev at Stripe & Vercel"
+    ],
+    cvUrl: "#",
+  },
+  skills: [
+    { name: "React / Next.js", level: 95, category: "Frontend" },
+    { name: "TypeScript", level: 90, category: "Frontend" },
+    { name: "CSS / Tailwind", level: 92, category: "Frontend" },
+    { name: "Node.js / Express", level: 88, category: "Backend" },
+    { name: "PostgreSQL / MySQL", level: 82, category: "Backend" },
+    { name: "GraphQL / REST API", level: 85, category: "Backend" },
+    { name: "Figma / Adobe XD", level: 88, category: "UI/UX" },
+    { name: "User Research", level: 78, category: "UI/UX" },
+    { name: "WordPress / WooCommerce", level: 80, category: "CMS" },
+    { name: "Technical SEO", level: 75, category: "SEO" },
+  ],
+  services: [
+    { icon: "🎨", title: "UI/UX Design", desc: "Human-centered designs that are intuitive, beautiful, and conversion-focused." },
+    { icon: "⚡", title: "Web Development", desc: "Fast, scalable web apps built with modern frameworks and best practices." },
+    { icon: "📱", title: "Responsive Design", desc: "Pixel-perfect experiences across all devices and screen sizes." },
+    { icon: "🛒", title: "E-Commerce", desc: "Full-featured online stores with seamless checkout and inventory management." },
+    { icon: "🔍", title: "SEO Optimization", desc: "Technical SEO audits and strategies to boost organic visibility and traffic." },
+    { icon: "⚙️", title: "WordPress Dev", desc: "Custom themes, plugins, and headless WordPress solutions." },
+  ],
+  projects: [
+    { id: 1, title: "Lumina Finance Dashboard", slug: "lumina-finance", category: "Web App", date: "2024-03", description: "A comprehensive financial analytics platform with real-time data visualization, portfolio tracking, and AI-powered insights for retail investors.", tech: ["React", "D3.js", "Node.js", "PostgreSQL"], liveUrl: "https://example.com", githubUrl: "https://github.com", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80", featured: true },
+    { id: 2, title: "Bloom E-Commerce Platform", slug: "bloom-ecommerce", category: "E-Commerce", date: "2024-01", description: "A full-stack e-commerce solution for a sustainable fashion brand, featuring product customization, AR try-on, and seamless Stripe checkout.", tech: ["Next.js", "Shopify", "Stripe", "Tailwind"], liveUrl: "https://example.com", githubUrl: "https://github.com", image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80", featured: true },
+    { id: 3, title: "Nomad Travel App", slug: "nomad-travel", category: "Mobile App", date: "2023-11", description: "A travel planning PWA that helps digital nomads discover co-working spaces, visa requirements, and community events worldwide.", tech: ["React Native", "Firebase", "Google Maps API"], liveUrl: "https://example.com", githubUrl: "https://github.com", image: "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80", featured: false },
+    { id: 4, title: "Arc Design System", slug: "arc-design", category: "UI/UX", date: "2023-09", description: "A comprehensive design system and component library used by 3 enterprise teams, featuring 200+ components with Storybook documentation.", tech: ["React", "Storybook", "Figma", "CSS-in-JS"], liveUrl: "https://example.com", githubUrl: "https://github.com", image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80", featured: false },
+    { id: 5, title: "Pulse Health Platform", slug: "pulse-health", category: "Web App", date: "2023-07", description: "A telemedicine platform connecting patients with specialists, featuring video consultations, prescription management, and EHR integration.", tech: ["Vue.js", "Django", "WebRTC", "Redis"], liveUrl: "https://example.com", githubUrl: "https://github.com", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80", featured: true },
+    { id: 6, title: "Harvest SaaS Landing", slug: "harvest-saas", category: "Landing Page", date: "2023-05", description: "High-converting SaaS landing page with interactive product demo, animated hero section, and A/B tested CTA variants.", tech: ["Next.js", "Framer Motion", "Vercel"], liveUrl: "https://example.com", githubUrl: "https://github.com", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80", featured: false },
+  ],
+  testimonials: [
+    { id: 1, name: "Sarah Chen", role: "CTO at Lumina Finance", text: "Alex delivered beyond our expectations. The dashboard is not only beautiful but handles complex data operations flawlessly. Our users love it.", avatar: "SC" },
+    { id: 2, name: "Marcus Webb", role: "Founder at Bloom", text: "Working with Alex was a game-changer. The e-commerce platform increased our conversion rate by 40%. Exceptional attention to detail.", avatar: "MW" },
+    { id: 3, name: "Priya Sharma", role: "Product Lead at Pulse", text: "Alex has a rare combination of technical depth and design sensibility. Delivered the telemedicine platform on time and under budget.", avatar: "PS" },
+  ],
+  contact: {
+    email: "hello@alexmorgan.dev",
+    phone: "+1 (415) 555-0192",
+    location: "San Francisco, CA",
+    social: { github: "https://github.com", linkedin: "https://linkedin.com", twitter: "https://twitter.com", dribbble: "https://dribbble.com" },
+  },
+  messages: [],
+};
+
+// ════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════
+let currentView = 'home'; // home | login | admin | detail
+let adminLoggedIn = false;
+let selectedProject = null;
+let editingProject = null;
+let skillFilter = 'All';
+let projectFilter = 'All';
+let adminActivePage = 'dashboard';
+
+// ════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function init() {
+  renderHero();
+  renderAbout();
+  renderSkills();
+  renderProjects();
+  renderServices();
+  renderTestimonials();
+  renderContact();
+}
+
+// ════════════════════════════════════════════════════════════
+// RENDER: HERO
+// ════════════════════════════════════════════════════════════
+function renderHero() {
+  const h = DATA.hero;
+  document.getElementById('hero-name').textContent = h.name;
+  document.getElementById('hero-title').textContent = h.title;
+  document.getElementById('hero-tagline').textContent = h.tagline;
+  document.getElementById('hero-cta1').textContent = h.cta1 + ' →';
+  document.getElementById('hero-cta2').textContent = h.cta2;
+  document.querySelector('.logo').innerHTML = h.name.split(' ')[0] + '<span style="color:var(--acc)">.</span>';
+  // Stats
+  const sg = document.getElementById('hero-stats');
+  sg.innerHTML = h.stats.map(s => `
+    <div class="stat-item">
+      <div class="stat-value">${s.value}</div>
+      <div class="stat-label">${s.label}</div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+// RENDER: ABOUT
+// ════════════════════════════════════════════════════════════
+function renderAbout() {
+  const a = DATA.about;
+  document.getElementById('about-bio').textContent = a.bio;
+  document.getElementById('cv-btn').href = a.cvUrl || '#';
+  const hl = document.getElementById('about-highlights');
+  hl.innerHTML = (a.highlights || []).map(h => `
+    <div class="highlight-item">
+      <span class="highlight-icon">✓</span>
+      <span>${h}</span>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+// RENDER: SKILLS
+// ════════════════════════════════════════════════════════════
+function renderSkills() {
+  const cats = ['All', ...new Set(DATA.skills.map(s => s.category))];
+  const ff = document.getElementById('skill-filters');
+  ff.innerHTML = cats.map(c => `
+    <button class="filter-btn ${skillFilter === c ? 'active' : ''}" onclick="setSkillFilter('${c}')">${c}</button>`).join('');
+  const filtered = skillFilter === 'All' ? DATA.skills : DATA.skills.filter(s => s.category === skillFilter);
+  const sg = document.getElementById('skills-grid');
+  sg.innerHTML = filtered.map(s => `
+    <div class="skill-card">
+      <div class="skill-header">
+        <div><span class="skill-name">${s.name}</span> <span class="skill-cat" style="margin-left:0.5rem">${s.category}</span></div>
+        <span class="skill-level">${s.level}%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" style="width:${s.level}%"></div></div>
+    </div>`).join('');
+}
+function setSkillFilter(c) { skillFilter = c; renderSkills(); }
+
+// ════════════════════════════════════════════════════════════
+// RENDER: PROJECTS
+// ════════════════════════════════════════════════════════════
+function renderProjects() {
+  const cats = ['All', ...new Set(DATA.projects.map(p => p.category))];
+  const ff = document.getElementById('project-filters');
+  ff.innerHTML = cats.map(c => `
+    <button class="filter-btn ${projectFilter === c ? 'active' : ''}" onclick="setProjFilter('${c}')">${c}</button>`).join('');
+  const filtered = projectFilter === 'All' ? DATA.projects : DATA.projects.filter(p => p.category === projectFilter);
+  const pg = document.getElementById('projects-grid');
+  pg.innerHTML = filtered.map(p => projectCardHTML(p)).join('');
+}
+function setProjFilter(c) { projectFilter = c; renderProjects(); }
+function projectCardHTML(p) {
+  return `
+  <div class="project-card" onclick="openDetail(${p.id})">
+    <div class="project-img-wrap">
+      <img class="project-img" src="${p.image}" alt="${p.title}" onerror="this.style.background='var(--bg3)';this.style.minHeight='220px'"/>
+      <span class="project-category-badge">${p.category}</span>
+    </div>
+    <div class="project-body">
+      <div class="project-title">${p.title}</div>
+      <div class="project-desc">${p.description}</div>
+      <div class="project-tech">${(p.tech||[]).slice(0,4).map(t => `<span class="tech-tag">${t}</span>`).join('')}</div>
+      <div class="project-footer">
+        <span class="project-date">${p.date}</span>
+        <div class="project-links">
+          ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()" class="icon-btn">🌐</a>` : ''}
+          ${p.githubUrl ? `<a href="${p.githubUrl}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()" class="icon-btn">⌥</a>` : ''}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// RENDER: SERVICES
+// ════════════════════════════════════════════════════════════
+function renderServices() {
+  document.getElementById('services-grid').innerHTML = DATA.services.map(s => `
+    <div class="service-card">
+      <span class="service-icon">${s.icon}</span>
+      <div class="service-title">${s.title}</div>
+      <p class="service-desc">${s.desc}</p>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+// RENDER: TESTIMONIALS
+// ════════════════════════════════════════════════════════════
+function renderTestimonials() {
+  document.getElementById('testimonials-grid').innerHTML = DATA.testimonials.map(t => `
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text">${t.text}</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">${t.avatar}</div>
+        <div><div class="author-name">${t.name}</div><div class="author-role">${t.role}</div></div>
+      </div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+// RENDER: CONTACT
+// ════════════════════════════════════════════════════════════
+function renderContact() {
+  const c = DATA.contact;
+  document.getElementById('c-email').textContent = c.email;
+  document.getElementById('c-phone').textContent = c.phone;
+  document.getElementById('c-location').textContent = c.location;
+  document.getElementById('social-links').innerHTML = Object.entries(c.social).map(([k,v]) => `
+    <a href="${v}" target="_blank" rel="noreferrer" class="social-btn" style="text-transform:capitalize">${k}</a>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════
+// CONTACT FORM
+// ════════════════════════════════════════════════════════════
+function submitContact(e) {
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value;
+  const email = document.getElementById('cf-email').value;
+  const subject = document.getElementById('cf-subject').value;
+  const message = document.getElementById('cf-message').value;
+  DATA.messages.push({ name, email, subject, message, time: new Date().toLocaleString(), read: false });
+  updateInboxBadge();
+  document.getElementById('contact-success').classList.remove('hidden');
+  document.getElementById('contact-form').reset();
+  setTimeout(() => document.getElementById('contact-success').classList.add('hidden'), 4000);
+}
+
+// ════════════════════════════════════════════════════════════
+// PROJECT DETAIL
+// ════════════════════════════════════════════════════════════
+function openDetail(id) {
+  const p = DATA.projects.find(x => x.id === id);
+  if (!p) return;
+  selectedProject = p;
+  window.scrollTo(0,0);
+  document.getElementById('page-home').classList.add('hidden');
+  document.getElementById('page-detail').classList.remove('hidden');
+  document.getElementById('detail-img').src = p.image;
+  document.getElementById('detail-img').alt = p.title;
+  document.getElementById('detail-title').textContent = p.title;
+  document.getElementById('detail-desc').textContent = p.description;
+  document.getElementById('detail-meta').innerHTML =
+    `<span class="meta-chip">${p.category}</span><span class="meta-chip">${p.date}</span>${p.featured ? '<span class="meta-chip">⭐ Featured</span>' : ''}`;
+  document.getElementById('detail-tech').innerHTML = (p.tech||[]).map(t => `<span class="detail-tech-tag">${t}</span>`).join('');
+  document.getElementById('detail-links').innerHTML =
+    `${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noreferrer" class="btn-primary">🌐 View Live Project</a>` : ''}
+     ${p.githubUrl ? `<a href="${p.githubUrl}" target="_blank" rel="noreferrer" class="btn-outline">⌥ GitHub Repo</a>` : ''}`;
+  const related = DATA.projects.filter(x => x.id !== p.id && x.category === p.category).slice(0,2);
+  const rs = document.getElementById('related-section');
+  const rg = document.getElementById('related-grid');
+  if (related.length) {
+    rs.style.display = '';
+    rg.innerHTML = related.map(r => projectCardHTML(r)).join('');
+  } else rs.style.display = 'none';
+}
+function closeDetail() {
+  document.getElementById('page-detail').classList.add('hidden');
+  document.getElementById('page-home').classList.remove('hidden');
+  selectedProject = null;
+}
+
+// ════════════════════════════════════════════════════════════
+// NAV
+// ════════════════════════════════════════════════════════════
+function scrollToTop() { window.scrollTo(0,0); }
+function toggleMobile() { document.getElementById('mobile-menu').classList.toggle('open'); }
+function closeMobile() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+// ════════════════════════════════════════════════════════════
+// ADMIN
+// ════════════════════════════════════════════════════════════
+function openAdmin() {
+  if (adminLoggedIn) showAdminPanel();
+  else {
+    document.getElementById('page-home').classList.add('hidden');
+    document.getElementById('page-login').classList.remove('hidden');
+  }
+}
+function closeAdmin() {
+  document.getElementById('page-login').classList.add('hidden');
+  document.getElementById('page-home').classList.remove('hidden');
+}
+function doLogin() {
+  const u = document.getElementById('login-user').value;
+  const p = document.getElementById('login-pass').value;
+  if (u === 'admin' && p === 'portfolio2024') {
+    adminLoggedIn = true;
+    document.getElementById('page-login').classList.add('hidden');
+    showAdminPanel();
+  } else {
+    const err = document.getElementById('login-error');
+    err.textContent = 'Invalid credentials. Try admin / portfolio2024';
+    err.classList.remove('hidden');
+  }
+}
+function doLogout() {
+  adminLoggedIn = false;
+  document.getElementById('page-admin').classList.add('hidden');
+  document.getElementById('page-home').classList.remove('hidden');
+  init();
+}
+function showAdminPanel() {
+  document.getElementById('page-home').classList.add('hidden');
+  document.getElementById('page-admin').classList.remove('hidden');
+  adminPage('dashboard');
+}
+function updateInboxBadge() {
+  const unread = DATA.messages.filter(m => !m.read).length;
+  const badge = document.getElementById('inbox-badge');
+  if (unread > 0) { badge.textContent = unread; badge.classList.remove('hidden'); }
+  else badge.classList.add('hidden');
+}
+
+// ── Admin navigation ──
+const PAGE_TITLES = { dashboard:'Dashboard', projects:'Projects', skills:'Skills', about:'About Me', services:'Services', testimonials:'Testimonials', hero:'Hero Section', 'contact-settings':'Contact Info', inbox:'Messages' };
+function adminPage(page) {
+  adminActivePage = page;
+  document.querySelectorAll('.admin-nav-item').forEach(el => el.classList.remove('active'));
+  const nav = document.getElementById('nav-' + page.replace('-','_').replace('-settings','_settings').replace('-','_'));
+  if (nav) nav.classList.add('active');
+  else {
+    // Try alternate id patterns
+    const el = document.getElementById('nav-' + page);
+    if (el) el.classList.add('active');
+  }
+  document.getElementById('admin-page-title').textContent = PAGE_TITLES[page] || page;
+  renderAdminPage(page);
+}
+
+function renderAdminPage(page) {
+  const c = document.getElementById('admin-content');
+  switch(page) {
+    case 'dashboard': c.innerHTML = renderDashboard(); break;
+    case 'projects': c.innerHTML = renderProjectsAdmin(); break;
+    case 'skills': c.innerHTML = renderSkillsAdmin(); break;
+    case 'about': c.innerHTML = renderAboutAdmin(); break;
+    case 'services': c.innerHTML = renderServicesAdmin(); break;
+    case 'testimonials': c.innerHTML = renderTestimonialsAdmin(); break;
+    case 'hero': c.innerHTML = renderHeroAdmin(); break;
+    case 'contact-settings': c.innerHTML = renderContactAdmin(); break;
+    case 'inbox': c.innerHTML = renderInbox(); break;
+  }
+}
+
+// ── Dashboard ──
+function renderDashboard() {
+  return `
+  <div class="stats-grid-admin">
+    ${[{l:'Total Projects',v:DATA.projects.length},{l:'Skills Listed',v:DATA.skills.length},{l:'Testimonials',v:DATA.testimonials.length},{l:'Messages',v:DATA.messages.length}]
+      .map(s=>`<div class="stat-card-admin"><div class="stat-card-num">${s.v}</div><div class="stat-card-label">${s.l}</div></div>`).join('')}
+  </div>
+  <div class="admin-card">
+    <div class="admin-card-title">Recent Projects</div>
+    <table class="data-table"><thead><tr><th>Image</th><th>Title</th><th>Category</th><th>Date</th><th>Featured</th></tr></thead>
+    <tbody>${DATA.projects.slice(0,4).map(p=>`
+      <tr>
+        <td><img class="table-img" src="${p.image}" alt="${p.title}" onerror="this.style.display='none'"/></td>
+        <td style="font-weight:600;color:var(--fg)">${p.title}</td>
+        <td>${p.category}</td><td>${p.date}</td>
+        <td>${p.featured?'<span class="badge-active">Yes</span>':'<span style="color:var(--fg3);font-size:0.8rem">No</span>'}</td>
+      </tr>`).join('')}</tbody></table>
+  </div>
+  <div class="admin-card">
+    <div class="admin-card-title">Recent Messages</div>
+    ${DATA.messages.length===0?'<p style="color:var(--fg3);font-size:0.9rem">No messages yet. Share your portfolio to start receiving inquiries!</p>':
+      DATA.messages.slice(0,3).map((m,i)=>`
+      <div class="inbox-item ${!m.read?'unread':''}">
+        <div class="inbox-meta"><span class="inbox-from">${m.name}</span><span class="inbox-time">${m.time}</span></div>
+        <div class="inbox-subject">${m.subject}</div>
+        <div class="inbox-preview">${m.message}</div>
+      </div>`).join('')}
+  </div>`;
+}
+
+// ── Projects Admin ──
+function renderProjectsAdmin() {
+  return `
+  <div style="display:flex;justify-content:flex-end;margin-bottom:1.25rem">
+    <button class="btn-primary" onclick="openProjectModal(null)" style="display:flex;align-items:center;gap:0.5rem">+ Add Project</button>
+  </div>
+  <div class="admin-card">
+    <div class="admin-card-title">All Projects (${DATA.projects.length})</div>
+    <table class="data-table"><thead><tr><th>Image</th><th>Title</th><th>Category</th><th>Tech</th><th>Date</th><th>Featured</th><th>Actions</th></tr></thead>
+    <tbody>${DATA.projects.map(p=>`
+      <tr>
+        <td><img class="table-img" src="${p.image}" alt="${p.title}" onerror="this.style.background='#222'"/></td>
+        <td style="font-weight:600;color:var(--fg);max-width:180px">${p.title}</td>
+        <td>${p.category}</td>
+        <td><div style="display:flex;gap:0.3rem;flex-wrap:wrap">${(p.tech||[]).slice(0,2).map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div></td>
+        <td>${p.date}</td>
+        <td>${p.featured?'<span class="badge-active">Yes</span>':'-'}</td>
+        <td><div class="table-actions">
+          <button class="action-btn edit" onclick="openProjectModal(${p.id})">Edit</button>
+          <button class="action-btn delete" onclick="deleteProject(${p.id})">Delete</button>
+        </div></td>
+      </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+
+// ── Skills Admin ──
+function renderSkillsAdmin() {
+  return `
+  <div class="admin-card">
+    <div class="admin-card-title">Manage Skills</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 100px auto;gap:0.75rem;margin-bottom:1.25rem;align-items:end">
+      <div><label>Skill Name</label><input id="new-skill-name" placeholder="React / Next.js"/></div>
+      <div><label>Category</label><select id="new-skill-cat"><option>Frontend</option><option>Backend</option><option>UI/UX</option><option>CMS</option><option>SEO</option></select></div>
+      <div><label>Level %</label><input type="number" min="1" max="100" id="new-skill-level" value="80"/></div>
+      <div><button class="btn-primary" onclick="addSkill()" style="display:flex;align-items:center;gap:0.5rem;margin-top:1.5rem">+ Add</button></div>
+    </div>
+    <div class="skills-admin-list">
+      ${DATA.skills.map((s,i)=>`
+      <div class="skill-admin-item">
+        <span class="skill-admin-name">${s.name}</span>
+        <span class="skill-admin-cat">${s.category}</span>
+        <div style="flex:1"><div class="skill-bar"><div class="skill-fill" style="width:${s.level}%"></div></div></div>
+        <span class="skill-admin-level">${s.level}%</span>
+        <button class="action-btn delete" onclick="deleteSkill(${i})">✕</button>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ── About Admin ──
+function renderAboutAdmin() {
+  return `
+  <div class="admin-card">
+    <div class="admin-card-title">About Me Content</div>
+    <div class="form-group"><label>Biography</label><textarea id="about-bio-input" rows="5">${DATA.about.bio}</textarea></div>
+    <div class="form-group"><label>Career Highlights (one per line)</label><textarea id="about-highlights-input" rows="5">${(DATA.about.highlights||[]).join('\n')}</textarea></div>
+    <div class="form-group"><label>CV Download URL</label><input id="about-cv-input" value="${DATA.about.cvUrl||''}"/></div>
+    <button class="btn-save" onclick="saveAbout()">Save Changes</button>
+  </div>`;
+}
+
+// ── Services Admin ──
+function renderServicesAdmin() {
+  return `
+  <div>
+    ${DATA.services.map((s,i)=>`
+    <div class="admin-card">
+      <div style="display:grid;grid-template-columns:60px 1fr 2fr;gap:1rem;align-items:start">
+        <div><label>Icon</label><input value="${s.icon}" oninput="DATA.services[${i}].icon=this.value"/></div>
+        <div><label>Title</label><input value="${s.title}" oninput="DATA.services[${i}].title=this.value"/></div>
+        <div><label>Description</label><textarea rows="2" oninput="DATA.services[${i}].desc=this.value">${s.desc}</textarea></div>
+      </div>
+    </div>`).join('')}
+    <button class="btn-save" onclick="showToast('Services saved!');renderServices()">Save All Services</button>
+  </div>`;
+}
+
+// ── Testimonials Admin ──
+function renderTestimonialsAdmin() {
+  return `
+  <div>
+    <div class="admin-card">
+      <div class="admin-card-title">Add Testimonial</div>
+      <div class="form-row">
+        <div class="form-group"><label>Client Name</label><input id="new-t-name"/></div>
+        <div class="form-group"><label>Role & Company</label><input id="new-t-role"/></div>
+      </div>
+      <div class="form-group"><label>Testimonial Text</label><textarea id="new-t-text" rows="3"></textarea></div>
+      <button class="btn-save" onclick="addTestimonial()">+ Add Testimonial</button>
+    </div>
+    ${DATA.testimonials.map(t=>`
+    <div class="admin-card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
+      <div style="flex:1">
+        <div style="font-weight:700;margin-bottom:0.25rem">${t.name}</div>
+        <div style="color:var(--fg3);font-size:0.8rem;margin-bottom:0.5rem">${t.role}</div>
+        <div style="color:var(--fg2);font-size:0.88rem">${t.text}</div>
+      </div>
+      <button class="action-btn delete" onclick="deleteTestimonial(${t.id})">Delete</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ── Hero Admin ──
+function renderHeroAdmin() {
+  const h = DATA.hero;
+  return `
+  <div class="admin-card">
+    <div class="admin-card-title">Hero Section</div>
+    <div class="form-group"><label>Your Name</label><input id="hero-name-input" value="${h.name}"/></div>
+    <div class="form-group"><label>Professional Title</label><input id="hero-title-input" value="${h.title}"/></div>
+    <div class="form-group"><label>Tagline</label><textarea id="hero-tagline-input" rows="2">${h.tagline}</textarea></div>
+    <div class="form-group"><label>CTA Button 1 Text</label><input id="hero-cta1-input" value="${h.cta1}"/></div>
+    <div class="form-group"><label>CTA Button 2 Text</label><input id="hero-cta2-input" value="${h.cta2}"/></div>
+    <div class="admin-card-title" style="margin-top:1.5rem">Stats</div>
+    ${h.stats.map((s,i)=>`
+    <div class="form-row">
+      <div class="form-group"><label>Stat ${i+1} Value</label><input value="${s.value}" oninput="DATA.hero.stats[${i}].value=this.value"/></div>
+      <div class="form-group"><label>Stat ${i+1} Label</label><input value="${s.label}" oninput="DATA.hero.stats[${i}].label=this.value"/></div>
+    </div>`).join('')}
+    <button class="btn-save" onclick="saveHero()">Save Changes</button>
+  </div>`;
+}
+
+// ── Contact Admin ──
+function renderContactAdmin() {
+  const c = DATA.contact;
+  return `
+  <div class="admin-card">
+    <div class="admin-card-title">Contact Information</div>
+    <div class="form-row">
+      <div class="form-group"><label>Email</label><input id="c-email-input" value="${c.email}"/></div>
+      <div class="form-group"><label>Phone</label><input id="c-phone-input" value="${c.phone}"/></div>
+    </div>
+    <div class="form-group"><label>Location</label><input id="c-location-input" value="${c.location}"/></div>
+    <div class="admin-card-title" style="margin-top:1.5rem">Social Media Links</div>
+    ${Object.entries(c.social).map(([k,v])=>`
+    <div class="form-group"><label style="text-transform:capitalize">${k}</label><input id="social-${k}" value="${v}"/></div>`).join('')}
+    <button class="btn-save" onclick="saveContact()">Save Changes</button>
+  </div>`;
+}
+
+// ── Inbox ──
+function renderInbox() {
+  // Mark all as rendered → set read
+  return `
+  <div>
+    <div class="admin-card">
+      <div class="admin-card-title">Message Inbox (${DATA.messages.length})</div>
+      ${DATA.messages.length===0?'<p style="color:var(--fg3);text-align:center;padding:2rem 0">📬 Your inbox is empty. Messages from the contact form will appear here.</p>':
+        DATA.messages.map((m,i)=>`
+        <div class="inbox-item ${!m.read?'unread':''}" onclick="markRead(${i})">
+          <div class="inbox-meta">
+            <span class="inbox-from">${m.name} <span style="font-weight:400;color:var(--fg3);font-size:0.8rem">— ${m.email}</span></span>
+            <span class="inbox-time">${m.time}</span>
+          </div>
+          <div class="inbox-subject">${m.subject}</div>
+          <div style="font-size:0.85rem;color:var(--fg2);margin-top:0.25rem">${m.message}</div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+function markRead(i) {
+  DATA.messages[i].read = true;
+  updateInboxBadge();
+  renderAdminPage('inbox');
+}
+
+// ════════════════════════════════════════════════════════════
+// ADMIN ACTIONS
+// ════════════════════════════════════════════════════════════
+function addSkill() {
+  const name = document.getElementById('new-skill-name').value.trim();
+  if (!name) return;
+  const cat = document.getElementById('new-skill-cat').value;
+  const level = parseInt(document.getElementById('new-skill-level').value) || 80;
+  DATA.skills.push({ name, level, category: cat });
+  showToast('Skill added!');
+  renderAdminPage('skills');
+  renderSkills();
+}
+function deleteSkill(i) {
+  DATA.skills.splice(i, 1);
+  showToast('Skill removed!');
+  renderAdminPage('skills');
+  renderSkills();
+}
+function saveAbout() {
+  DATA.about.bio = document.getElementById('about-bio-input').value;
+  DATA.about.highlights = document.getElementById('about-highlights-input').value.split('\n').filter(Boolean);
+  DATA.about.cvUrl = document.getElementById('about-cv-input').value;
+  renderAbout();
+  showToast('About section saved!');
+}
+function saveHero() {
+  DATA.hero.name = document.getElementById('hero-name-input').value;
+  DATA.hero.title = document.getElementById('hero-title-input').value;
+  DATA.hero.tagline = document.getElementById('hero-tagline-input').value;
+  DATA.hero.cta1 = document.getElementById('hero-cta1-input').value;
+  DATA.hero.cta2 = document.getElementById('hero-cta2-input').value;
+  renderHero();
+  showToast('Hero section saved!');
+}
+function saveContact() {
+  DATA.contact.email = document.getElementById('c-email-input').value;
+  DATA.contact.phone = document.getElementById('c-phone-input').value;
+  DATA.contact.location = document.getElementById('c-location-input').value;
+  Object.keys(DATA.contact.social).forEach(k => {
+    const el = document.getElementById('social-' + k);
+    if (el) DATA.contact.social[k] = el.value;
+  });
+  renderContact();
+  showToast('Contact info saved!');
+}
+function addTestimonial() {
+  const name = document.getElementById('new-t-name').value.trim();
+  if (!name) return;
+  const role = document.getElementById('new-t-role').value;
+  const text = document.getElementById('new-t-text').value;
+  const avatar = name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+  DATA.testimonials.push({ id: Date.now(), name, role, text, avatar });
+  renderTestimonials();
+  showToast('Testimonial added!');
+  renderAdminPage('testimonials');
+}
+function deleteTestimonial(id) {
+  DATA.testimonials = DATA.testimonials.filter(t => t.id !== id);
+  renderTestimonials();
+  showToast('Testimonial deleted!');
+  renderAdminPage('testimonials');
+}
+
+// ════════════════════════════════════════════════════════════
+// PROJECT MODAL
+// ════════════════════════════════════════════════════════════
+function openProjectModal(id) {
+  editingProject = id ? DATA.projects.find(p => p.id === id) : null;
+  document.getElementById('modal-title').textContent = editingProject ? 'Edit Project' : 'Add New Project';
+  if (editingProject) {
+    document.getElementById('pm-title').value = editingProject.title || '';
+    document.getElementById('pm-slug').value = editingProject.slug || '';
+    document.getElementById('pm-category').value = editingProject.category || 'Web App';
+    document.getElementById('pm-date').value = editingProject.date || '';
+    document.getElementById('pm-desc').value = editingProject.description || '';
+    document.getElementById('pm-tech').value = (editingProject.tech||[]).join(', ');
+    document.getElementById('pm-live').value = editingProject.liveUrl || '';
+    document.getElementById('pm-github').value = editingProject.githubUrl || '';
+    document.getElementById('pm-image').value = editingProject.image || '';
+    document.getElementById('pm-featured').checked = !!editingProject.featured;
+  } else {
+    document.getElementById('pm-title').value = '';
+    document.getElementById('pm-slug').value = '';
+    document.getElementById('pm-category').value = 'Web App';
+    document.getElementById('pm-date').value = new Date().toISOString().slice(0,7);
+    document.getElementById('pm-desc').value = '';
+    document.getElementById('pm-tech').value = '';
+    document.getElementById('pm-live').value = '';
+    document.getElementById('pm-github').value = '';
+    document.getElementById('pm-image').value = '';
+    document.getElementById('pm-featured').checked = false;
+  }
+  document.getElementById('project-modal').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('project-modal').classList.add('hidden'); }
+function saveProject() {
+  const tech = document.getElementById('pm-tech').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const proj = {
+    id: editingProject ? editingProject.id : Date.now(),
+    title: document.getElementById('pm-title').value,
+    slug: document.getElementById('pm-slug').value,
+    category: document.getElementById('pm-category').value,
+    date: document.getElementById('pm-date').value,
+    description: document.getElementById('pm-desc').value,
+    tech,
+    liveUrl: document.getElementById('pm-live').value,
+    githubUrl: document.getElementById('pm-github').value,
+    image: document.getElementById('pm-image').value,
+    featured: document.getElementById('pm-featured').checked,
+  };
+  if (editingProject) {
+    DATA.projects = DATA.projects.map(p => p.id === editingProject.id ? proj : p);
+    showToast('Project updated!');
+  } else {
+    DATA.projects.push(proj);
+    showToast('Project added!');
+  }
+  closeModal();
+  renderProjects();
+  renderAdminPage('projects');
+}
+function deleteProject(id) {
+  if (!confirm('Delete this project?')) return;
+  DATA.projects = DATA.projects.filter(p => p.id !== id);
+  showToast('Project deleted!');
+  renderProjects();
+  renderAdminPage('projects');
+}
+
+// ════════════════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+}
+
+// ════════════════════════════════════════════════════════════
+// BOOT
+// ════════════════════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
